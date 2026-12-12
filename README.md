@@ -282,4 +282,4 @@ A tríade é o que **prova** que o sistema está pronto, em vez de apenas afirma
 - **Testes (JUnit + Postman):** mostram que o sistema é **previsível**. Ele não só acerta no caminho feliz, como também erra do jeito certo: 400 para dado inválido, 401 sem token, 403 sem permissão, 404 para o que não existe, e nunca um 500 inesperado. E como os testes rodam no CI, qualquer alteração que quebre algo é detectada na hora.
 - **Deploy (nuvem):** tira o projeto do ambiente perfeito e o coloca no mundo real, onde qualquer pessoa pode acessar.
 
-Um projeto de estudante entrega código que roda. Um projeto profissional entrega um **sistema** que outras pessoas conseguem entender, verificar e usar, e é essa confiança que a documentação, os testes e o deploy constroem juntos.
+
