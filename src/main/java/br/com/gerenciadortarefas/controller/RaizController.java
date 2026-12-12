@@ -8,13 +8,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 
-/** Quem abre a URL raiz do deploy cai direto no Swagger. */
+/** Quem abre a URL raiz do deploy cai direto no front-end (static/index.html). */
 @Hidden
 @RestController
 public class RaizController {
 
     @GetMapping("/")
     public ResponseEntity<Void> raiz() {
-        return ResponseEntity.status(HttpStatus.FOUND).location(URI.create("/swagger-ui.html")).build();
+        return ResponseEntity.status(HttpStatus.FOUND).location(URI.create("/index.html")).build();
     }
 }

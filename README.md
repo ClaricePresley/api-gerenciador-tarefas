@@ -1,6 +1,7 @@
 # API Gerenciador de Tarefas
 
-> 🌐 **API em produção:** https://api-gerenciador-tarefas-hv5r.onrender.com
+> 🖥️ **Front-end:** https://api-gerenciador-tarefas-hv5r.onrender.com
+> 🌐 **API (URL base):** https://api-gerenciador-tarefas-hv5r.onrender.com
 > 📘 **Swagger:** https://api-gerenciador-tarefas-hv5r.onrender.com/swagger-ui.html
 >
 > ⏳ O plano gratuito do Render "dorme" depois de 15 min sem uso. A primeira requisição pode levar cerca de 1 minuto.
@@ -17,6 +18,7 @@ Projeto final da disciplina, desenvolvido por **Clarice**.
 
 - [Stack](#stack)
 - [Arquitetura](#arquitetura)
+- [Front-end](#front-end)
 - [Endpoints](#endpoints)
 - [Formato padrão de erro](#formato-padrão-de-erro)
 - [Segurança e variáveis de ambiente](#segurança-e-variáveis-de-ambiente)
@@ -37,6 +39,7 @@ Projeto final da disciplina, desenvolvido por **Clarice**.
 | Autenticação | JWT (jjwt 0.12) + BCrypt |
 | Banco | PostgreSQL (produção) · H2 em memória (desenvolvimento) |
 | Documentação | springdoc-openapi (Swagger UI) |
+| Front-end | HTML, CSS e JavaScript puro, servido pela própria API |
 | Testes | JUnit 5 + MockMvc · Coleção Postman · arquivo `.http` |
 | Deploy | Docker + Render (Blueprint `render.yaml`) · CI no GitHub Actions |
 
@@ -83,6 +86,21 @@ Algumas decisões de projeto:
 - **Tarefa de outro usuário responde 404, não 403**, para não revelar que aquele id existe.
 - **Login com e-mail inexistente e com senha errada dão a mesma mensagem**, pelo mesmo motivo.
 - **Todo cadastro público recebe perfil USER.** O ADMIN é criado só por variável de ambiente.
+
+## Front-end
+
+Uma página simples em `src/main/resources/static/index.html` (HTML, CSS e JavaScript puro, sem framework) para visualizar a API funcionando. Ela é servida pelo próprio Spring Boot, então abre no mesmo endereço do deploy e não precisa de servidor separado.
+
+| Funcionalidade | Endpoint usado |
+|---|---|
+| Criar conta | `POST /api/auth/register` |
+| Entrar (guarda o token JWT no navegador) | `POST /api/auth/login` |
+| Listar tarefas com busca, filtros e paginação | `GET /api/tarefas` |
+| Criar tarefa | `POST /api/tarefas` |
+| Mudar o status | `PATCH /api/tarefas/{id}/status` |
+| Excluir tarefa | `DELETE /api/tarefas/{id}` |
+
+As mensagens de erro da API (400, 401, 404…) aparecem na própria tela, usando o formato padrão de erro. Se o token expirar, a página volta para a tela de login.
 
 ## Endpoints
 

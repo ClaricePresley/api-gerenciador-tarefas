@@ -28,6 +28,7 @@ public class SecurityConfig {
 
     private static final String[] ROTAS_PUBLICAS = {
             "/",
+            "/index.html",
             "/error",
             "/api/auth/register",
             "/api/auth/login",
