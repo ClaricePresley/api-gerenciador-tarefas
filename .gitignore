@@ -1,0 +1,21 @@
+# Segredos — nunca versionar
+.env
+*.env
+!.env.example
+
+# Build
+target/
+*.class
+*.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# SO
+.DS_Store
+Thumbs.db

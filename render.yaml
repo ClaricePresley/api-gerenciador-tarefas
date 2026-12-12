@@ -1,0 +1,45 @@
+# Blueprint do Render: cria a API (Docker) + banco PostgreSQL gratuito.
+# No painel do Render: New > Blueprint > selecione este repositório.
+services:
+  - type: web
+    name: api-gerenciador-tarefas
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JWT_SECRET
+        generateValue: true          # o Render gera um segredo aleatório; não fica no código
+      - key: JWT_EXPIRACAO_MINUTOS
+        value: "120"
+      - key: DB_HOST
+        fromDatabase:
+          name: tarefas-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: tarefas-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: tarefas-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: tarefas-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: tarefas-db
+          property: password
+      - key: ADMIN_EMAIL
+        sync: false                  # o Render pede o valor na hora de criar
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: tarefas-db
+    plan: free
+    databaseName: tarefas
+    user: tarefas_user

@@ -1,0 +1,53 @@
+# Configuração padrão (desenvolvimento local).
+# Nenhum segredo fica aqui: tudo que é sensível vem de variáveis de ambiente.
+# Localmente, as variáveis podem ficar num arquivo .env (ignorado pelo Git) — veja .env.example.
+
+spring:
+  application:
+    name: api-gerenciador-tarefas
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    # Sem DB_URL, usa H2 em memória (banco descartável, só para rodar local)
+    url: ${DB_URL:jdbc:h2:mem:tarefas;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    default-property-inclusion: non_null
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 50
+
+server:
+  port: ${PORT:8080}
+  # Respeita X-Forwarded-Proto/Host do proxy da nuvem (Swagger com https correto)
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiracao-minutos: ${JWT_EXPIRACAO_MINUTOS:120}
+  admin:
+    # Se as duas variáveis existirem, um usuário ADMIN é criado na inicialização
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_PASSWORD:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

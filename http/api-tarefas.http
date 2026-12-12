@@ -1,0 +1,128 @@
+### API Gerenciador de Tarefas — requisições prontas (HTTP Client do IntelliJ)
+### Abra este arquivo no IntelliJ e clique no ▶ ao lado de cada requisição, de cima para baixo.
+### Para testar local, troque a URL abaixo por http://localhost:8080
+
+@baseUrl = https://api-gerenciador-tarefas.onrender.com
+
+### 0. Aquecimento (o plano gratuito "dorme" — a primeira chamada pode levar ~1 min)
+GET {{baseUrl}}/actuator/health
+
+### 1. Cadastro de usuário (201)
+< {%
+    request.variables.set("email", "professor" + Date.now() + "@teste.com")
+%}
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Professor",
+  "email": "{{email}}",
+  "senha": "senha123"
+}
+
+> {%
+    client.global.set("email", request.variables.get("email"));
+%}
+
+### 2. Login — guarda o token automaticamente (200)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "senha": "senha123"
+}
+
+> {%
+    client.global.set("token", response.body.token);
+%}
+
+### 3. Rota protegida com token (200)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Criar tarefa (201)
+POST {{baseUrl}}/api/tarefas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Corrigir projeto final",
+  "descricao": "Testar todos os endpoints",
+  "prioridade": "ALTA",
+  "dataLimite": "2027-01-31"
+}
+
+> {%
+    client.global.set("tarefaId", response.body.id);
+%}
+
+### 5. Listar com paginação e filtros (200)
+GET {{baseUrl}}/api/tarefas?prioridade=ALTA&page=0&size=5&sort=criadoEm,desc
+Authorization: Bearer {{token}}
+
+### 6. Buscar por id (200)
+GET {{baseUrl}}/api/tarefas/{{tarefaId}}
+Authorization: Bearer {{token}}
+
+### 7. Atualizar (200)
+PUT {{baseUrl}}/api/tarefas/{{tarefaId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Corrigir projeto final (revisado)",
+  "status": "EM_ANDAMENTO",
+  "prioridade": "MEDIA",
+  "dataLimite": "2027-01-31"
+}
+
+### 8. Alterar status (200)
+PATCH {{baseUrl}}/api/tarefas/{{tarefaId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CONCLUIDA"
+}
+
+### ---------- ERROS ESPERADOS ----------
+
+### 401 — sem token
+GET {{baseUrl}}/api/tarefas
+
+### 401 — token inválido
+GET {{baseUrl}}/api/tarefas
+Authorization: Bearer token.invalido.123
+
+### 403 — usuário comum em rota de ADMIN
+GET {{baseUrl}}/api/usuarios
+Authorization: Bearer {{token}}
+
+### 400 — dados inválidos
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "",
+  "email": "email-invalido",
+  "senha": "123"
+}
+
+### 404 — tarefa inexistente
+GET {{baseUrl}}/api/tarefas/999999
+Authorization: Bearer {{token}}
+
+### 409 — e-mail já cadastrado
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Duplicado",
+  "email": "{{email}}",
+  "senha": "senha123"
+}
+
+### Excluir tarefa (204)
+DELETE {{baseUrl}}/api/tarefas/{{tarefaId}}
+Authorization: Bearer {{token}}

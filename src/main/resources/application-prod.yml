@@ -1,0 +1,14 @@
+# Perfil de produção (ativado com SPRING_PROFILES_ACTIVE=prod).
+# Usa PostgreSQL. Aceita DB_URL completo (jdbc:postgresql://...) ou as partes
+# DB_HOST / DB_PORT / DB_NAME, que é como o Render entrega os dados do banco.
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: update
