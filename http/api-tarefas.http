@@ -2,7 +2,7 @@
 ### Abra este arquivo no IntelliJ e clique no ▶ ao lado de cada requisição, de cima para baixo.
 ### Para testar local, troque a URL abaixo por http://localhost:8080
 
-@baseUrl = https://api-gerenciador-tarefas.onrender.com
+@baseUrl = https://api-gerenciador-tarefas-hv5r.onrender.com
 
 ### 0. Aquecimento (o plano gratuito "dorme" — a primeira chamada pode levar ~1 min)
 GET {{baseUrl}}/actuator/health

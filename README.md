@@ -1,12 +1,11 @@
 # API Gerenciador de Tarefas
 
-> 🌐 **API em produção:** https://api-gerenciador-tarefas.onrender.com
-> 📘 **Swagger:** https://api-gerenciador-tarefas.onrender.com/swagger-ui.html
+> 🌐 **API em produção:** https://api-gerenciador-tarefas-hv5r.onrender.com
+> 📘 **Swagger:** https://api-gerenciador-tarefas-hv5r.onrender.com/swagger-ui.html
 >
 > ⏳ O plano gratuito do Render "dorme" depois de 15 min sem uso. A primeira requisição pode levar cerca de 1 minuto.
 
-<!-- Troque pelo GIF gravado (veja docs/EVIDENCIAS.md) -->
-![Demonstração da API](docs/img/demo.gif)
+![Swagger da API em produção](docs/img/09-swagger-producao.png)
 
 API REST para gerenciar tarefas pessoais, com cadastro e login via **JWT**, perfis de acesso (**USER** e **ADMIN**), CRUD completo, **paginação**, **filtros**, **tratamento global de exceções** com mensagens padronizadas e documentação **Swagger/OpenAPI**.
 
@@ -188,7 +187,7 @@ Pré-requisitos: **JDK 21** e Maven (o IntelliJ já traz o Maven embutido).
 
 ```bash
 # 1. Clonar
-git clone https://github.com/SEU-USUARIO/api-gerenciador-tarefas.git
+git clone https://github.com/ClaricePresley/api-gerenciador-tarefas.git
 cd api-gerenciador-tarefas
 
 # 2. Criar o .env a partir do modelo e preencher o JWT_SECRET
@@ -241,7 +240,7 @@ Como usar: **Import** dos três arquivos → escolha o ambiente no canto superio
    - o banco PostgreSQL gratuito `tarefas-db`;
    - o serviço web via [`Dockerfile`](Dockerfile), com `JWT_SECRET` gerado e as credenciais do banco injetadas.
 4. Preencha `ADMIN_EMAIL` e `ADMIN_PASSWORD` quando o Render pedir.
-5. Depois do deploy, acesse `https://SEU-APP.onrender.com/swagger-ui.html`.
+5. Depois do deploy, acesse `https://api-gerenciador-tarefas-hv5r.onrender.com/swagger-ui.html`.
 
 > O PostgreSQL gratuito do Render expira depois de 30 dias. Se isso acontecer, crie outro banco e atualize as variáveis `DB_*`.
 
@@ -260,6 +259,12 @@ Prints e GIFs dos fluxos principais (status code + JSON) ficam em [`docs/`](docs
 | Não encontrado (404) | ![](docs/img/07-nao-encontrado-404.png) |
 | Collection Runner | ![](docs/img/08-collection-runner.png) |
 | Swagger em produção | ![](docs/img/09-swagger-producao.png) |
+| Criar tarefa (201) | ![](docs/img/11-criar-tarefa-201.png) |
+| Criar segunda tarefa (201) | ![](docs/img/12-criar-segunda-tarefa-201.png) |
+| Listar com paginação e filtro (200) | ![](docs/img/13-listar-paginacao-200.png) |
+| Buscar tarefa por id (200) | ![](docs/img/14-buscar-por-id-200.png) |
+| Atualizar tarefa - PUT (200) | ![](docs/img/15-atualizar-put-200.png) |
+| Alterar status - PATCH (200) | ![](docs/img/16-alterar-status-patch-200.png) |
 
 ---
 

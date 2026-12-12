@@ -1,6 +1,6 @@
 # Roteiro do pitch (10 minutos)
 
-**Antes de começar (5 min antes):** abra `https://SEU-APP.onrender.com/actuator/health` para acordar o servidor. Deixe abertos: Swagger em produção, Postman com o ambiente **Produção**, README no GitHub e o IntelliJ com o projeto.
+**Antes de começar (5 min antes):** abra `https://api-gerenciador-tarefas-hv5r.onrender.com/actuator/health` para acordar o servidor. Deixe abertos: Swagger em produção, Postman com o ambiente **Produção**, README no GitHub e o IntelliJ com o projeto.
 
 | Tempo | Parte | O que mostrar / falar |
 |---|---|---|
